@@ -1,0 +1,113 @@
+{
+  "request": {
+    "action": "confirm",
+    "version": 1
+  },
+  "response": {
+    "id": "a1132f32-f509-4025-a429-478f0d05301a",
+    "name": "ДемоКино",
+    "merchant_name": "ДемоКино",
+    "service_key": "demo-cinema",
+    "decision": "confirmed",
+    "status": "active",
+    "classification": "likely",
+    "eligible": true,
+    "period": "monthly",
+    "regularity_score": 90,
+    "subscription_score": 75,
+    "reasons": [
+      {
+        "code": "matched_operations",
+        "count": 3,
+        "points": null,
+        "expected_windows": null,
+        "total_deviation_days": null
+      },
+      {
+        "code": "date_alignment",
+        "count": null,
+        "points": null,
+        "expected_windows": 3,
+        "total_deviation_days": 0
+      },
+      {
+        "code": "recognized_subscription",
+        "count": null,
+        "points": 75,
+        "expected_windows": null,
+        "total_deviation_days": null
+      }
+    ],
+    "price_kind": "fixed",
+    "price_minor": 49900,
+    "currency": "RUB",
+    "possible_price_change": false,
+    "possible_setup_minor": null,
+    "expected_misses": 0,
+    "allowed_actions": [
+      "hide",
+      "reject",
+      "rename"
+    ],
+    "version": 2,
+    "next_charge": {
+      "expected_on": "2026-12-15",
+      "window_start": "2026-12-12",
+      "window_end": "2026-12-18",
+      "amount_minor": 49900,
+      "currency": "RUB",
+      "is_waiting": false
+    },
+    "history": [
+      {
+        "id": "fact:67622314-1c19-4f8e-969b-e5a364cc0210",
+        "subscription_id": "a1132f32-f509-4025-a429-478f0d05301a",
+        "name": "ДемоКино",
+        "kind": "charge",
+        "date": "2026-11-15",
+        "expected_on": "2026-11-15",
+        "amount_minor": 49900,
+        "currency": "RUB",
+        "related_event_id": null,
+        "is_waiting": false,
+        "description": "Подписка на кино",
+        "mcc_code": null
+      },
+      {
+        "id": "fact:395fa03a-526a-442f-8dd3-80bba8f10e37",
+        "subscription_id": "a1132f32-f509-4025-a429-478f0d05301a",
+        "name": "ДемоКино",
+        "kind": "charge",
+        "date": "2026-10-15",
+        "expected_on": "2026-10-15",
+        "amount_minor": 49900,
+        "currency": "RUB",
+        "related_event_id": null,
+        "is_waiting": false,
+        "description": "Подписка на кино",
+        "mcc_code": null
+      },
+      {
+        "id": "fact:910dbc25-7c6e-4889-8af8-206047fb2abc",
+        "subscription_id": "a1132f32-f509-4025-a429-478f0d05301a",
+        "name": "ДемоКино",
+        "kind": "charge",
+        "date": "2026-09-15",
+        "expected_on": "2026-09-15",
+        "amount_minor": 49900,
+        "currency": "RUB",
+        "related_event_id": null,
+        "is_waiting": false,
+        "description": "Подписка на кино",
+        "mcc_code": null
+      }
+    ],
+    "price_history": [
+      {
+        "starts_on": "2026-09-15",
+        "amount_minor": 49900,
+        "currency": "RUB"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "charges": [
+    {
+      "key": "demo-cinema",
+      "merchant": "ДемоКино",
+      "amount_minor": 49900,
+      "period": "monthly",
+      "day": 15,
+      "count": 3,
+      "description": "Подписка на кино"
+    },
+    {
+      "key": "demo-music",
+      "merchant": "ДемоМузыка",
+      "amount_minor": 15900,
+      "period": 7,
+      "count": 4,
+      "description": "Подписка на музыку",
+      "mcc": "5815"
+    },
+    {
+      "key": "demo-books",
+      "merchant": "ДемоКниги",
+      "amount_minor": 22900,
+      "period": 14,
+      "count": 4,
+      "description": "Подписка на электронные книги",
+      "mcc": "5815"
+    },
+    {
+      "key": "demo-cloud",
+      "merchant": "ДемоОблако",
+      "amount_minor": 29900,
+      "period": "monthly",
+      "day": 23,
+      "count": 2,
+      "description": "Подписка на облачное хранилище",
+      "mcc": "4816"
+    }
+  ],
+  "linked_refunds": [
+    {
+      "service_key": "demo-books",
+      "delay_days": 3,
+      "refund_minor": 3000
+    },
+    {
+      "service_key": "demo-music",
+      "delay_days": 2,
+      "refund_minor": 15900
+    }
+  ]
+}

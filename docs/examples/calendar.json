@@ -1,0 +1,36 @@
+{
+  "month": "2026-11",
+  "timezone": "Asia/Omsk",
+  "coverage": {
+    "starts_on": "2025-11-30",
+    "ends_on": "2026-11-30"
+  },
+  "last_published_at": "2026-11-30T08:30:37.576285Z",
+  "stale": false,
+  "events": [
+    {
+      "id": "fact:67622314-1c19-4f8e-969b-e5a364cc0210",
+      "subscription_id": "a1132f32-f509-4025-a429-478f0d05301a",
+      "name": "ДемоКино",
+      "kind": "charge",
+      "date": "2026-11-15",
+      "expected_on": "2026-11-15",
+      "amount_minor": 49900,
+      "currency": "RUB",
+      "related_event_id": null,
+      "is_waiting": false
+    }
+  ],
+  "totals": {
+    "actual_minor": 49900,
+    "forecast_known_minor": 0,
+    "forecast_unknown_count": 0,
+    "currency": "RUB"
+  },
+  "offline_snapshot": {
+    "schema_version": 1,
+    "account_id": "5bc11e82-b3b3-4697-bff6-67d8ced59346",
+    "saved_at": "2026-11-30T08:30:37.962532Z",
+    "month": "2026-11"
+  }
+}

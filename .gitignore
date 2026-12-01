@@ -1,0 +1,32 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+*.pem
+*.key
+
+# Python, test and editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.vscode/
+.idea/
+.DS_Store
+
+# Local test suite
+/tests/
+
+# Local database backups and archives
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.log
+*.zip

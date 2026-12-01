@@ -1,0 +1,63 @@
+{
+  "id": "15232af6-c52e-45a0-8ba0-ee9bd8564c23",
+  "name": "ДемоОблако",
+  "merchant_name": "ДемоОблако",
+  "service_key": "demo-cloud",
+  "decision": "pending",
+  "status": "pending",
+  "classification": "early",
+  "eligible": true,
+  "period": "monthly",
+  "regularity_score": 59,
+  "subscription_score": 85,
+  "reasons": [
+    {
+      "code": "matched_operations",
+      "count": 2,
+      "points": null,
+      "expected_windows": null,
+      "total_deviation_days": null
+    },
+    {
+      "code": "date_alignment",
+      "count": null,
+      "points": null,
+      "expected_windows": 2,
+      "total_deviation_days": 0
+    },
+    {
+      "code": "recognized_subscription",
+      "count": null,
+      "points": 75,
+      "expected_windows": null,
+      "total_deviation_days": null
+    },
+    {
+      "code": "digital_mcc",
+      "count": null,
+      "points": 10,
+      "expected_windows": null,
+      "total_deviation_days": null
+    }
+  ],
+  "price_kind": "fixed",
+  "price_minor": 29900,
+  "currency": "RUB",
+  "possible_price_change": false,
+  "possible_setup_minor": null,
+  "expected_misses": 0,
+  "allowed_actions": [
+    "confirm",
+    "reject",
+    "rename"
+  ],
+  "version": 1,
+  "next_charge": {
+    "expected_on": "2026-12-23",
+    "window_start": "2026-12-20",
+    "window_end": "2026-12-26",
+    "amount_minor": 29900,
+    "currency": "RUB",
+    "is_waiting": false
+  }
+}
