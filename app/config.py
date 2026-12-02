@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     cors_origins: str = (
         "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://127.0.0.1:3000"
     )
-    demo_snapshot_path: Path = Path(__file__).resolve().parents[1] / "demo" / "snapshot.json"
+    demo_snapshot_path: Path = Path(__file__).resolve().parents[1] / "demo" / "operations.csv"
     worker_poll_seconds: float = 2
     session_days: int = 30
 

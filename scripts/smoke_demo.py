@@ -39,21 +39,32 @@ def demo(base: str, examples: Path | None) -> None:
     token = request("POST", "/demo-sessions")["access_token"]
     sync = completed(request("POST", "/sync-runs")["run_id"])
     analysis = completed(sync["analysis_run_id"])
+    initial_subscriptions = request("GET", "/subscriptions?view=main")
+    seeded = next(item for item in initial_subscriptions if item["merchant_name"] == "KION")
+    december = request("GET", "/calendar?month=2026-12")
+    assert any(
+        event["subscription_id"] == seeded["id"] and event["kind"] == "charge"
+        and event["date"] == "2026-12-01" and event["amount_minor"] == 24_900
+        for event in december["events"]
+    )
     findings = request("GET", "/findings")
     if {item["period"] for item in findings} != {"weekly", "biweekly", "monthly"}:
         raise RuntimeError(f"Unexpected periods: {findings}")
-    cinema = next(item for item in findings if item["merchant_name"] == "ДемоКино")
+    music = next(item for item in findings if item["merchant_name"] == "VK Музыка")
     early = next(item for item in findings if item["classification"] == "early")
-    action = {"action": "confirm", "version": cinema["version"]}
-    accepted = request("POST", f"/subscriptions/{cinema['id']}/actions", action)
+    action = {"action": "confirm", "version": music["version"]}
+    accepted = request("POST", f"/subscriptions/{music['id']}/actions", action)
     month = accepted["history"][0]["date"][:7]
     calendar = request("GET", f"/calendar?month={month}")
-    assert accepted["status"] == "active"
-    assert calendar["totals"]["actual_minor"] == 49_900
-    assert len(request("GET", "/subscriptions?view=main")) == 1
+    assert accepted["decision"] == "confirmed"
+    assert sum(
+        event["amount_minor"] for event in calendar["events"]
+        if event["subscription_id"] == music["id"] and event["kind"] == "charge"
+    ) == 22_900
+    assert len(request("GET", "/subscriptions?view=main")) == len(initial_subscriptions) + 1
     print(f"Импорт и анализ завершились. Версия входа {analysis['input_version']}.")
     print(f"Находок {len(findings)}, включая недельные, двухнедельные и месячные.")
-    print(f"ДемоКино подтверждено. Факт за {month}: 499 ₽.")
+    print(f"VK Музыка подтверждена. Факт за {month}: 229 ₽.")
     if examples:
         examples.mkdir(parents=True, exist_ok=True)
         fixtures = {

@@ -12,6 +12,7 @@ from app.config import settings
 from app.db import SessionLocal, engine, now_utc, today_local
 from app.errors import ServiceError
 from app.models import Job, ScanSettings, Series, SeriesTransaction, Transaction
+from app.schemas import ActionInput
 from app.source import apply_snapshot, csv_snapshot, demo_snapshot
 from app.state import (
     AUTOMATIC,
@@ -22,6 +23,7 @@ from app.state import (
     scheduled_at,
     source_state,
 )
+from app.views import change_decision
 from app.wake import wait_for_work
 
 log = logging.getLogger(__name__)
@@ -190,6 +192,32 @@ def analyze(claimed: Claimed) -> None:
             backoff(job, "INPUT_CHANGED", "Данные изменились. Анализ будет повторён.")
             return
         write_plan(session, claimed.user_id, plan)
+        if state.adapter == "demo" and state.published_at is None:
+            # Show confirmed spending in the first demo publication.
+            session.flush()
+            seeded = session.scalars(
+                select(Series)
+                .join(SeriesTransaction, SeriesTransaction.series_id == Series.id)
+                .join(Transaction, Transaction.id == SeriesTransaction.transaction_id)
+                .where(
+                    Series.user_id == claimed.user_id,
+                    Series.eligible.is_(True),
+                    Series.decision == "pending",
+                    Transaction.external_id.in_(
+                        (
+                            "tsubs-demo-kion-20261201",
+                            "tsubs-demo-20261202-0131",
+                            "tsubs-demo-plus-20261202",
+                            "tsubs-demo-20261202-0122",
+                            "tsubs-demo-20261202-0127",
+                        )
+                    ),
+                )
+            )
+            for item in seeded.unique():
+                change_decision(
+                    session, item, state, ActionInput(action="confirm", version=item.version)
+                )
         state.published_input_version = input_version
         state.published_at = now_utc()
         job.input_version = input_version

@@ -1,0 +1,81 @@
+[data-palette="firm-dark"] {
+  --app-screen: #101315;
+  --app-card: #202629;
+  --app-ink: #F4F7F9;
+  --app-muted: #A5B0B7;
+  --app-brand: #51E6C8;
+  --app-accent: #51E6C8;
+  --app-metric: #51E6C8;
+  --app-selected: #304247;
+  --app-icon: #304247;
+  --app-cell: #292F33;
+  --app-next: #283337;
+  --app-calendar: #1D2226;
+  --app-findings: #242E32;
+  --app-nav: #202D31;
+  --app-border: #354047;
+  --app-track: #415962;
+}
+
+[data-palette="firm-light"] {
+  --app-screen: #F7F7F7;
+  --app-card: #F0F0F0;
+  --app-ink: #171717;
+  --app-muted: #555555;
+  --app-brand: #51E6C8;
+  --app-accent: #008577;
+  --app-metric: #008577;
+  --app-selected: #D4D4D4;
+  --app-icon: #D8D8D8;
+  --app-cell: #E7E7E7;
+  --app-next: #E7E7E7;
+  --app-calendar: #F0F0F0;
+  --app-findings: #E7E7E7;
+  --app-nav: #E7EFF2;
+  --app-border: #D7D7D7;
+  --app-track: #C8C8C8;
+}
+
+[data-palette="classic-dark"] {
+  --app-screen: #141619;
+  --app-card: #222528;
+  --app-ink: #F7FAF9;
+  --app-muted: #A9ADB3;
+  --app-brand: #FFDD2D;
+  --app-accent: #FFDD2D;
+  --app-metric: #FFDD2D;
+  --app-selected: #3B3B30;
+  --app-icon: #3B3B30;
+  --app-cell: #292C30;
+  --app-next: #2D3034;
+  --app-calendar: #1D2023;
+  --app-findings: #282B2E;
+  --app-nav: #2D2D27;
+  --app-border: #3B3E43;
+  --app-track: #505258;
+}
+
+[data-palette="classic-light"] {
+  --app-screen: #F7F7F7;
+  --app-card: #F0F0F0;
+  --app-ink: #171717;
+  --app-muted: #555555;
+  --app-brand: #FFDD2D;
+  --app-accent: #171717;
+  --app-metric: #EBC400;
+  --app-selected: #D4D4D4;
+  --app-icon: #D8D8D8;
+  --app-cell: #E7E7E7;
+  --app-next: #E7E7E7;
+  --app-calendar: #F0F0F0;
+  --app-findings: #E7E7E7;
+  --app-nav: #FFF5C9;
+  --app-border: #D7D7D7;
+  --app-track: #C8C8C8;
+}
+
+.phone[data-palette] { color: var(--app-ink); background: var(--app-screen); }
+.phone[data-lite=true] .phone-layout-from-result { animation: none; }
+.phone[data-palette$='-light'] .result-confirmed { background: var(--app-selected); }
+.phone[data-palette$='-light'] .result-findings { background: var(--app-card); }
+.phone[data-palette$='-light'] .result-findings :is(strong,p) { color: var(--app-ink); }

@@ -1,0 +1,14 @@
+import type { components } from './schema';
+type S = components['schemas'];
+export type Credentials = S['DemoCredentials'];
+export type Run = S['Run'];
+export type RunAccepted = S['RunAccepted'];
+export type EngineState = S['EngineState'];
+export type Series = S['SeriesSummary'];
+export type SeriesDetail = S['SeriesDetail'];
+export type ActionInput = S['ActionInput'];
+export type CalendarMonth = S['CalendarMonth'];
+export type CalendarEvent = S['Event'];
+export type ErrorResponse = S['ErrorResponse'];
+export type ScanSettings = S['ScanSettingsOutput'];
+export type ScanMode = S['ScanSettingsInput']['mode'];

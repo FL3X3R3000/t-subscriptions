@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="780" viewBox="0 0 390 780" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#208;&#164;&#208;&#190;&#208;&#189; &#194;&#183; &#208;&#188;&#209;&#143;&#208;&#179;&#208;&#186;&#208;&#184;&#208;&#185; &#208;&#183;&#208;&#181;&#208;&#187;&#209;&#145;&#208;&#189;&#209;&#139;&#208;&#185; &#209;&#130;&#208;&#190;&#208;&#189;" clip-path="url(#clip0_0_119)">
+<path id="Vector" d="M41 343C164.159 343 264 248.532 264 132C264 15.4679 164.159 -79 41 -79C-82.1595 -79 -182 15.4679 -182 132C-182 248.532 -82.1595 343 41 343Z" fill="url(#paint0_radial_0_119)"/>
+<path id="Vector_2" d="M374 930C460.709 930 531 825.682 531 697C531 568.318 460.709 464 374 464C287.291 464 217 568.318 217 697C217 825.682 287.291 930 374 930Z" fill="url(#paint1_radial_0_119)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_119" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(41 132) scale(223 211)">
+<stop stop-color="#FFF1C4" stop-opacity="0.24"/>
+<stop offset="1" stop-color="#FFF1C4" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_119" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(374 697) scale(157 233)">
+<stop stop-color="#FFF6DB" stop-opacity="0.21"/>
+<stop offset="1" stop-color="#FFF6DB" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_119">
+<rect width="390" height="780" fill="white"/>
+</clipPath>
+</defs>
+</svg>

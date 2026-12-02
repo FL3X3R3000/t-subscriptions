@@ -1,0 +1,34 @@
+.home-overview { display: grid; gap: 12px; color: var(--app-ink, #f4f7f9); }
+.overview-card { border-radius: 17px; padding: 12px 14px; background: var(--app-card, #202629); }
+.overview-card header, .overview-split, .overview-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.overview-card h1, .overview-card h2 { margin: 0; font: 600 15px/18px Inter,sans-serif; }
+.overview-card small { color: var(--app-muted, #a5b0b7); font-size: 11px; }
+.overview-finance header small { text-transform: capitalize; }
+.overview-total { display: block; color: var(--app-metric, #51e6c8); text-align: center; font: 800 44px/52px Onest,sans-serif; }
+.overview-total-caption { margin: 0 0 6px; color: var(--app-muted, #a5b0b7); text-align: center; font-size: 12px; }
+.overview-bar { height: 7px; border-radius: 4px; background: var(--app-track, #425d67); }
+.overview-split { margin-top: 3px; margin-bottom: 16px; }
+.overview-split button, .overview-week button { border: 0; font: inherit; color: inherit; cursor: pointer; }
+.overview-split button { padding: 0; background: transparent; text-align: left; font-size: 11px; color: var(--app-muted, #a5b0b7); }
+.overview-split button:last-child { text-align: right; }
+.overview-split strong { display: block; color: var(--app-ink, #f4f7f9); font: 600 23px/27px Inter,sans-serif; }
+.overview-row, .overview-day { display: block; border-radius: 12px; background: var(--app-cell, #292f33); color: inherit; text-decoration: none; }
+.overview-row { margin-top: 8px; padding: 5px 12px; font-size: 14px; }
+.overview-row span { font-weight: 600; }
+.overview-next { min-height: 60px; background: var(--app-next, #263237); }
+.overview-next span { display: flex; align-items: center; gap: 8px; }
+.overview-link { display: flex; color: inherit; text-decoration: none; }
+.overview-link span { flex: 1; }
+.overview-link small { display: block; }
+.overview-link strong { font: 800 34px/40px Onest,sans-serif; color: var(--app-muted, #a5b0b7); }
+.overview-calendar { background: var(--app-calendar, #1d2326); border: 1px solid var(--app-border, #354047); }
+.overview-calendar h2 { font-size: 17px; }
+.overview-week { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; margin: 3px 0 8px; }
+.overview-week button { display: grid; align-content: start; justify-items: center; min-height: 54px; padding: 4px 0; border: 1px solid transparent; border-radius: 9px; background: var(--app-cell, #292f33); }
+.overview-week button[aria-pressed=true] { border-color: var(--app-metric, #51e6c8); background: var(--app-selected, #304247); color: var(--app-metric, #51e6c8); }
+.overview-week strong { font-size: 17px; }
+.overview-charge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--app-accent); }
+.overview-forecast-dot { width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--app-accent); }
+.overview-day { min-height: 48px; display: grid; place-items: center; padding: 6px; text-align: center; color: var(--app-muted, #a5b0b7); font-size: 12px; }
+.overview-findings { border: 1px solid #47626e; min-height: 60px; padding-block: 4px; background: var(--app-findings, #242f33); }
+.overview-findings strong { color: var(--app-metric, #51e6c8); }

@@ -137,7 +137,13 @@ def csv_snapshot(csv_text: str, version: int, starts_on: date, ends_on: date) ->
 def demo_snapshot(path: Path, today: date) -> Snapshot:
     from app.detection import month_date, month_index
 
-    fixtures = json.loads(path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".csv":
+        rows = tuple(row for row in parse_csv(text) if row.transaction_date <= today)
+        starts_on = min((row.transaction_date for row in rows), default=today)
+        return Snapshot(today.toordinal(), starts_on, today, "demo", rows)
+
+    fixtures = json.loads(text)
     rows: list[Operation] = []
     for item in fixtures["charges"]:
         period = item["period"]
